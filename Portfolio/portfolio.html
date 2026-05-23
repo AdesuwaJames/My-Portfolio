@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boluwatife Moyaki — QA Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0B1120;
+    --navy2: #111827;
+    --card: #161F30;
+    --card2: #1C2840;
+    --teal: #00D4AA;
+    --teal2: #00B894;
+    --blue: #3B82F6;
+    --muted: #8B9DBF;
+    --text: #E8EDF5;
+    --border: rgba(255,255,255,0.06);
+    --border2: rgba(0,212,170,0.25);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--navy);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(11,17,32,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 max(2rem, 5vw);
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--teal);
+    letter-spacing: 0.05em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 13px; color: var(--muted); text-decoration: none;
+    letter-spacing: 0.04em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px max(2rem, 8vw) 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -10%; right: -5%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(0,212,170,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 10%; left: -10%;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(59,130,246,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(0,212,170,0.08);
+    border: 1px solid rgba(0,212,170,0.2);
+    border-radius: 100px;
+    padding: 6px 16px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--teal);
+    letter-spacing: 0.05em;
+    margin-bottom: 2rem;
+    width: fit-content;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: #fff;
+    margin-bottom: 0.5rem;
+  }
+  h1 span { color: var(--teal); }
+  .hero-sub {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 400;
+    color: var(--muted);
+    max-width: 640px;
+    margin: 1.5rem 0 2.5rem;
+    line-height: 1.6;
+  }
+  .hero-cta {
+    display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--teal);
+    color: #0B1120;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; font-weight: 500;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--teal2); transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border2);
+    color: var(--teal);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px; font-weight: 400;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-ghost:hover { background: rgba(0,212,170,0.06); }
+
+  .hero-stats {
+    display: flex; flex-wrap: wrap; gap: 2.5rem;
+    margin-top: 4rem;
+    padding-top: 3rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem; font-weight: 700;
+    color: #fff;
+  }
+  .stat-num span { color: var(--teal); }
+  .stat-label {
+    font-size: 12px; color: var(--muted);
+    letter-spacing: 0.06em; text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* SECTIONS */
+  section { padding: 100px max(2rem, 8vw); }
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; color: var(--teal);
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  .section-intro {
+    font-size: 16px; color: var(--muted); max-width: 580px;
+    margin-bottom: 3.5rem; line-height: 1.75;
+  }
+
+  /* SKILLS */
+  #skills { background: var(--navy2); }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .skill-icon {
+    width: 40px; height: 40px;
+    background: rgba(0,212,170,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1rem;
+    font-size: 18px;
+  }
+  .skill-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 600;
+    color: #fff; margin-bottom: 0.75rem;
+  }
+  .skill-tags {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .tag {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 3px 10px;
+    font-size: 12px; color: var(--muted);
+  }
+
+  /* EXPERIENCE */
+  .exp-timeline { position: relative; }
+  .exp-timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 12px; bottom: 0;
+    width: 1px; background: var(--border);
+  }
+  .exp-item {
+    padding-left: 2.5rem;
+    margin-bottom: 3rem;
+    position: relative;
+  }
+  .exp-item::before {
+    content: '';
+    position: absolute; left: -5px; top: 12px;
+    width: 11px; height: 11px;
+    background: var(--teal); border-radius: 50%;
+    box-shadow: 0 0 0 3px rgba(0,212,170,0.15);
+  }
+  .exp-meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    margin-bottom: 0.75rem;
+  }
+  .exp-role {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px; font-weight: 600; color: #fff;
+  }
+  .exp-company {
+    font-size: 13px; color: var(--teal);
+    background: rgba(0,212,170,0.08);
+    border: 1px solid rgba(0,212,170,0.15);
+    border-radius: 4px;
+    padding: 2px 10px;
+  }
+  .exp-date {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; color: var(--muted);
+    margin-left: auto;
+  }
+  .exp-points { list-style: none; padding: 0; }
+  .exp-points li {
+    font-size: 14px; color: #9BABBF;
+    padding: 5px 0 5px 18px;
+    position: relative; line-height: 1.65;
+  }
+  .exp-points li::before {
+    content: '›';
+    position: absolute; left: 0;
+    color: var(--teal); font-size: 16px; line-height: 1.35;
+  }
+
+  /* PROJECTS / ARTIFACTS */
+  #artifacts { background: var(--navy2); }
+  .artifacts-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+  .artifact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .artifact-card:hover { border-color: var(--border2); transform: translateY(-3px); }
+  .artifact-header {
+    background: var(--card2);
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .artifact-type {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--teal);
+    background: rgba(0,212,170,0.08);
+    border: 1px solid rgba(0,212,170,0.15);
+    border-radius: 3px;
+    padding: 2px 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .artifact-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px; font-weight: 600; color: #fff;
+  }
+  .artifact-body { padding: 1.5rem; }
+  .artifact-body p { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+  /* SAMPLE TEST CASE TABLE */
+  .tc-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 13px; }
+  .tc-table th {
+    background: rgba(0,212,170,0.06);
+    color: var(--teal);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 8px 12px; text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .tc-table td {
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    color: #9BABBF; vertical-align: top;
+    line-height: 1.5;
+  }
+  .badge-pass {
+    background: rgba(16,185,129,0.12); color: #34D399;
+    border-radius: 4px; padding: 2px 8px; font-size: 11px;
+    font-family: 'DM Mono', monospace;
+  }
+  .badge-fail {
+    background: rgba(239,68,68,0.12); color: #F87171;
+    border-radius: 4px; padding: 2px 8px; font-size: 11px;
+    font-family: 'DM Mono', monospace;
+  }
+  .badge-critical {
+    background: rgba(239,68,68,0.12); color: #F87171;
+    border-radius: 4px; padding: 2px 8px; font-size: 11px;
+  }
+  .badge-high {
+    background: rgba(251,146,60,0.12); color: #FB923C;
+    border-radius: 4px; padding: 2px 8px; font-size: 11px;
+  }
+  .badge-medium {
+    background: rgba(250,204,21,0.1); color: #FCD34D;
+    border-radius: 4px; padding: 2px 8px; font-size: 11px;
+  }
+
+  /* BUG REPORT */
+  .bug-field { margin-bottom: 0.9rem; }
+  .bug-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--teal);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    display: block; margin-bottom: 4px;
+  }
+  .bug-value { font-size: 13px; color: #9BABBF; }
+  .bug-value code {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px; color: #BCD4EE;
+  }
+  .bug-steps { list-style: none; padding: 0; }
+  .bug-steps li {
+    font-size: 13px; color: #9BABBF;
+    padding: 4px 0 4px 20px; position: relative;
+  }
+  .bug-steps li::before {
+    content: attr(data-step);
+    position: absolute; left: 0;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--teal);
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+  }
+  .about-text p {
+    font-size: 15px; color: #9BABBF; margin-bottom: 1.2rem;
+    line-height: 1.8;
+  }
+  .highlight { color: var(--teal); font-weight: 500; }
+  .about-facts { display: flex; flex-direction: column; gap: 1rem; }
+  .fact {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.25rem;
+  }
+  .fact-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px; color: var(--teal);
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .fact-value { font-size: 14px; color: var(--text); }
+
+  /* CONTACT */
+  #contact { background: var(--navy2); }
+  .contact-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 3rem;
+    max-width: 640px;
+  }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+    color: var(--text); font-size: 14px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .contact-link:hover { border-color: var(--border2); background: rgba(0,212,170,0.04); }
+  .contact-link-icon {
+    width: 36px; height: 36px;
+    background: rgba(0,212,170,0.08);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .contact-link-label { font-size: 11px; color: var(--muted); }
+  .contact-link-value { font-size: 14px; color: var(--text); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem max(2rem, 8vw);
+    border-top: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer p { font-size: 13px; color: var(--muted); }
+  footer span { color: var(--teal); }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-stats { gap: 1.5rem; }
+    .contact-box { padding: 2rem 1.5rem; }
+  }
+
+  /* ANIMATIONS */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">// boluwatife.qa</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#artifacts">Work Samples</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-badge">Available for Remote QA Roles</div>
+  <h1>Boluwatife<br><span>Moyaki.</span></h1>
+  <p class="hero-sub">Software Quality Assurance Engineer who finds the bugs before your users do — with structured test strategies, clear documentation, and a developer's eye for what can go wrong.</p>
+  <div class="hero-cta">
+    <a href="#artifacts" class="btn-primary">View Work Samples →</a>
+    <a href="#contact" class="btn-ghost">Get in Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">2<span>+</span></div>
+      <div class="stat-label">QA Contracts completed</div>
+    </div>
+    <div>
+      <div class="stat-num">3<span>+</span></div>
+      <div class="stat-label">Platforms tested</div>
+    </div>
+    <div>
+      <div class="stat-num">100<span>%</span></div>
+      <div class="stat-label">Remote & async</div>
+    </div>
+    <div>
+      <div class="stat-num">4.12</div>
+      <div class="stat-label">University CGPA</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag fade-up">01 — About</div>
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <h2>The engineer who thinks like a user, then a developer.</h2>
+      <p>I'm a QA Engineer with direct experience testing <span class="highlight">live, production-grade products</span> at scale — including MTN Nigeria's USSD, mobile, and web platforms used by millions of customers daily.</p>
+      <p>My background in frontend development means I don't just spot what broke — I can communicate <span class="highlight">exactly why and how</span>, using technical language that developers can act on immediately.</p>
+      <p>I'm comfortable working independently in fully remote setups, managing my own test schedules, and delivering structured reports without hand-holding.</p>
+    </div>
+    <div class="about-facts fade-up">
+      <div class="fact">
+        <div class="fact-label">Location</div>
+        <div class="fact-value">Lagos, Nigeria — Remote-ready globally</div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">Testing Focus</div>
+        <div class="fact-value">Manual testing · Web · Mobile · USSD</div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">Background</div>
+        <div class="fact-value">Frontend Development + Geo-Informatics (CGPA 4.12)</div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">Availability</div>
+        <div class="fact-value">Open to full-time remote roles</div>
+      </div>
+      <div class="fact">
+        <div class="fact-label">Communication</div>
+        <div class="fact-value">English (fluent) — clear async writer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-tag fade-up">02 — Skills</div>
+  <h2 class="fade-up">What I bring to a QA team.</h2>
+  <p class="section-intro fade-up">A combination of testing methodology, documentation discipline, and real-world product exposure across multiple platforms.</p>
+  <div class="skills-grid">
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🧪</div>
+      <h3>Manual Testing</h3>
+      <div class="skill-tags">
+        <span class="tag">Functional Testing</span>
+        <span class="tag">Regression Testing</span>
+        <span class="tag">Smoke Testing</span>
+        <span class="tag">UAT</span>
+        <span class="tag">Exploratory Testing</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">📱</div>
+      <h3>Platform Coverage</h3>
+      <div class="skill-tags">
+        <span class="tag">Web Applications</span>
+        <span class="tag">Android / iOS Apps</span>
+        <span class="tag">USSD Services</span>
+        <span class="tag">Cross-platform validation</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">📋</div>
+      <h3>Test Documentation</h3>
+      <div class="skill-tags">
+        <span class="tag">Test Case Design</span>
+        <span class="tag">Test Plans</span>
+        <span class="tag">Bug Reports</span>
+        <span class="tag">QA Summary Reports</span>
+        <span class="tag">Defect Tracking</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🔍</div>
+      <h3>UX & Usability</h3>
+      <div class="skill-tags">
+        <span class="tag">User Journey Mapping</span>
+        <span class="tag">Usability Evaluation</span>
+        <span class="tag">Navigation Flow Testing</span>
+        <span class="tag">Accessibility awareness</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">💻</div>
+      <h3>Development (QA Advantage)</h3>
+      <div class="skill-tags">
+        <span class="tag">HTML / CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">ReactJS</span>
+        <span class="tag">DOM inspection</span>
+        <span class="tag">Console debugging</span>
+      </div>
+    </div>
+    <div class="skill-card fade-up">
+      <div class="skill-icon">🤝</div>
+      <h3>Collaboration & Tools</h3>
+      <div class="skill-tags">
+        <span class="tag">Jira</span>
+        <span class="tag">Remote workflows</span>
+        <span class="tag">Async communication</span>
+        <span class="tag">Cross-team collaboration</span>
+        <span class="tag">Product feedback loops</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-tag fade-up">03 — Experience</div>
+  <h2 class="fade-up">Real products. Real defects. Real impact.</h2>
+  <p class="section-intro fade-up">Every role has been contract-based in fully remote or distributed settings, building the independence and communication discipline this role requires.</p>
+  <div class="exp-timeline">
+    <div class="exp-item fade-up">
+      <div class="exp-meta">
+        <span class="exp-role">Product Tester — QA Contract</span>
+        <span class="exp-company">MTN Nigeria</span>
+        <span class="exp-date">Nov 2025 – Mar 2026</span>
+      </div>
+      <ul class="exp-points">
+        <li>Designed and executed structured test cases for USSD, mobile app, and web platforms covering airtime, data, gifting, VAS, SIM upgrade, and store locator.</li>
+        <li>Identified and documented critical defects including server errors, delayed transaction feedback, and navigation failures — each with reproduction steps, expected vs. actual results, and severity ratings.</li>
+        <li>Validated end-to-end user journeys across channels to confirm cross-platform consistency and functional parity.</li>
+        <li>Produced structured QA reports summarising defect findings, coverage, and recommendations that directly informed product improvement cycles.</li>
+        <li>Monitored system performance and response times during key flows including payment confirmation and receipt generation.</li>
+      </ul>
+    </div>
+    <div class="exp-item fade-up">
+      <div class="exp-meta">
+        <span class="exp-role">Product Tester — QA Contract</span>
+        <span class="exp-company">Syntax App</span>
+        <span class="exp-date">Nov 2025 – Jan 2026</span>
+      </div>
+      <ul class="exp-points">
+        <li>Evaluated interface design, navigation flow, and user experience across key app screens, identifying usability pain points that impacted user retention.</li>
+        <li>Submitted structured feedback reports enabling the product team to prioritise UX improvements and resolve friction in core user flows.</li>
+        <li>Participated in iterative testing cycles to validate design changes and confirm improvements met user expectations.</li>
+      </ul>
+    </div>
+    <div class="exp-item fade-up">
+      <div class="exp-meta">
+        <span class="exp-role">Frontend Developer Trainee</span>
+        <span class="exp-company">AltSchool Africa</span>
+        <span class="exp-date">Oct 2024 – Oct 2025</span>
+      </div>
+      <ul class="exp-points">
+        <li>Built responsive UIs with HTML, CSS, JavaScript, and ReactJS — gaining first-hand insight into UI behaviour and common failure modes that directly inform UI testing strategy.</li>
+        <li>Applied design principles including accessibility, layout hierarchy, and component architecture — competencies that sharpen usability QA.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- WORK SAMPLES -->
+<section id="artifacts">
+  <div class="section-tag fade-up">04 — Work Samples</div>
+  <h2 class="fade-up">Sample test artifacts.</h2>
+  <p class="section-intro fade-up">Illustrative examples of the test documentation and bug reports I produce — reflecting the structure and clarity I bring to every testing engagement.</p>
+  <div class="artifacts-grid">
+
+    <!-- TEST CASE -->
+    <div class="artifact-card fade-up">
+      <div class="artifact-header">
+        <span class="artifact-type">Test Case</span>
+        <span class="artifact-title">Airtime Purchase — MTN App</span>
+      </div>
+      <div class="artifact-body">
+        <table class="tc-table">
+          <thead>
+            <tr>
+              <th>TC ID</th>
+              <th>Description</th>
+              <th>Expected</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>TC-001</td>
+              <td>Purchase ₦100 airtime for self</td>
+              <td>Deduction confirmed + SMS receipt</td>
+              <td><span class="badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td>TC-002</td>
+              <td>Gift ₦200 airtime to another number</td>
+              <td>Recipient receives airtime + sender notified</td>
+              <td><span class="badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td>TC-003</td>
+              <td>Purchase with insufficient wallet balance</td>
+              <td>Clear insufficient funds error</td>
+              <td><span class="badge-fail">FAIL</span></td>
+            </tr>
+            <tr>
+              <td>TC-004</td>
+              <td>Purchase during server timeout</td>
+              <td>User-friendly timeout message shown</td>
+              <td><span class="badge-fail">FAIL</span></td>
+            </tr>
+            <tr>
+              <td>TC-005</td>
+              <td>Receipt generation post-purchase</td>
+              <td>Receipt rendered within 3 seconds</td>
+              <td><span class="badge-pass">PASS</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- BUG REPORT 1 — Voice Bot: Incomplete Welcome -->
+    <div class="artifact-card fade-up">
+      <div class="artifact-header">
+        <span class="artifact-type">Bug Report</span>
+        <span class="artifact-title">Voice Bot — Truncated Welcome Message</span>
+      </div>
+      <div class="artifact-body">
+        <div class="bug-field">
+          <span class="bug-label">Bug ID</span>
+          <span class="bug-value">BUG-VB-001</span>
+        </div>
+        <div class="bug-field">
+          <span class="bug-label">Severity / Priority</span>
+          <span class="bug-value"><span class="badge-high">High</span> &nbsp;<span class="badge-high">High</span></span>
+        </div>
+        <div class="bug-field">
+          <span class="bug-label">Module</span>
+          <span class="bug-value"><code>Voice Bot · Session Initiation · Onboarding Flow</code></span>
+        </div>
+        <div class="bug-field">
+          <span class="bug-label">Summary</span>
+          <span class="bug-value">The voice bot delivers an incomplete welcome message to the user at the start of a session — the greeting is cut off before the full message is spoken.</span>
+        </div>
+        <div class="bug-field">
+          <span class="bug-label">Steps to Reproduce</span>
+          <ol class="bug-steps">
+            <li data-step="1.">Initiate a new voice bot session.</li>
+            <li data-step="2.">Listen to the bot's opening welcome message from start to finish.</li>
+            <li data-step="3.">Compare audio output against the expected welcome script.</li>
+          </ol>
+        </div>
+        <div class="bug-field">
+          <span class="bug-label">Expected vs Actual</span>
+          <span class="bug-value">Expected: Full welcome message delivered clearly before prompting user input.<br>Actual: Welcome message is cut off mid-sentence; the bot proceeds without completing the greeting.</span>
+        </div>
+        <div class="bug-field">
+          <span class="bug-label">Impact</span>
+          <span class="bug-value">Degrades first impression and may leave users without critical context for the interaction. Reproducible on every session start.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BUG REPORT 2 — Voice Bot: Frozen State on Late User Input -->
+    <div class="artifact-card fade-up">
+      <div class="artifact-header">
+        <span class="artifact-type">Bug Report</span>
+        <span class="artifact-title">Voice Bot — Session Freezes on Late User Speech</span>
+      </div>
+      <div class="artifact-body">
+        <div class="bug-field">
+          <span class="bug-label">Bug ID</span>
+          <span class="bug-value">BUG-VB-002</span>
+        </div>
+        <div class="bug-field">
+          <span class="bug-label">Severity / Priority</span>
+          <span class="bug-value"><span class="badge-critical">Critical</span> &nbsp;<span class="badge-critical">Critical</span></span>
+        </div>
+        <div class="bug-field">
+          <span class="bug-label">Module</span>
+          <span class="bug-value"><code>Voice Bot · Timeout Handling · Session State Management</code></span>
+        </div>
+        <div class="bug-field">
+          <span class="bug-label">Summary</span>
+          <span class="bug-value">When a user provides speech input at the exact moment the bot is delivering its "call back later" timeout message, the bot halts mid-speech, fails to end the session, and stops responding to all subsequent user input — leaving the session in an unrecoverable frozen state.</span>
+        </div>
+        <div class="bug-field">
+          <span class="bug-label">Steps to Reproduce</span>
+          <ol class="bug-steps">
+            <li data-step="1.">Start a voice bot session and remain silent without responding to any prompts.</li>
+            <li data-step="2.">Wait for the bot to issue its no-response timeout prompt.</li>
+            <li data-step="3.">Continue to stay silent until the bot begins delivering the "call back later" closing message.</li>
+            <li data-step="4.">While the bot is mid-sentence on the closing message, unmute the microphone and speak.</li>
+            <li data-step="5.">Observe the bot's behaviour after receiving the late user input.</li>
+          </ol>
+        </div>
+        <div class="bug-field">
+          <span class="bug-label">Expected vs Actual</span>
+          <span class="bug-value">Expected: Bot either completes the closing message then ends the session gracefully, OR acknowledges the user's speech and resumes the conversation.<br>Actual: Bot stops speaking immediately, does not end the session, and does not respond to any further user speech — session is stuck with no exit path.</span>
+        </div>
+        <div class="bug-field">
+          <span class="bug-label">Root Cause Hypothesis</span>
+          <span class="bug-value">Race condition between the timeout/close state and the speech input listener. Bot enters an undefined state when both triggers fire simultaneously — neither the close handler nor the input handler resolves.</span>
+        </div>
+        <div class="bug-field">
+          <span class="bug-label">Impact</span>
+          <span class="bug-value">Session becomes entirely unresponsive. User has no recourse without force-closing the application. Represents a critical failure in the bot's state management logic.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEST SUMMARY CARD -->
+    <div class="artifact-card fade-up">
+      <div class="artifact-header">
+        <span class="artifact-type">QA Report</span>
+        <span class="artifact-title">Sprint Test Summary</span>
+      </div>
+      <div class="artifact-body">
+        <p style="margin-bottom:1.25rem;">A sample snapshot from a weekly QA summary report, showing test coverage, pass rates, and open defects by severity.</p>
+        <table class="tc-table">
+          <thead>
+            <tr><th>Module</th><th>Cases</th><th>Passed</th><th>Failed</th><th>Severity</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Airtime Purchase</td><td>12</td><td>10</td><td>2</td>
+              <td><span class="badge-critical">Critical</span></td>
+            </tr>
+            <tr>
+              <td>Data Purchase</td><td>10</td><td>9</td><td>1</td>
+              <td><span class="badge-high">High</span></td>
+            </tr>
+            <tr>
+              <td>SIM Upgrade</td><td>8</td><td>8</td><td>0</td>
+              <td>—</td>
+            </tr>
+            <tr>
+              <td>Store Locator</td><td>6</td><td>5</td><td>1</td>
+              <td><span class="badge-medium">Medium</span></td>
+            </tr>
+            <tr>
+              <td>VAS Services</td><td>9</td><td>7</td><td>2</td>
+              <td><span class="badge-high">High</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:1.25rem; padding:0.75rem 1rem; background:rgba(0,212,170,0.05); border:1px solid rgba(0,212,170,0.12); border-radius:6px;">
+          <span style="font-family:'DM Mono',monospace; font-size:11px; color:var(--teal);">OVERALL PASS RATE</span>
+          <div style="font-family:'Syne',sans-serif; font-size:1.6rem; font-weight:700; color:#fff; margin-top:2px;">88.9% <span style="font-size:14px; color:var(--muted); font-family:'Inter',sans-serif; font-weight:400;">across 45 test cases</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag fade-up">05 — Contact</div>
+  <h2 class="fade-up">Let's talk quality.</h2>
+  <p class="section-intro fade-up">Open to remote QA Engineer roles. Fast to respond, easy to work with asynchronously.</p>
+  <div class="contact-box fade-up">
+    <p style="font-size:15px; color:var(--muted);">The best way to reach me is via email or phone. I'm available for interviews, test tasks, or a quick intro call.</p>
+    <div class="contact-links">
+      <a href="mailto:eseofemoyaki@gmail.com" class="contact-link">
+        <div class="contact-link-icon"></div>
+        <div>
+          <div class="contact-link-label">Email</div>
+          <div class="contact-link-value">eseofemoyaki@gmail.com</div>
+        </div>
+      </a>
+      <a href="https://www.linkedin.com/in/boluwatifemoyaki" target="_blank" rel="noopener" class="contact-link">
+        <div class="contact-link-icon"></div>
+        <div>
+          <div class="contact-link-label">LinkedIn</div>
+          <div class="contact-link-value">linkedin.com/in/boluwatifemoyaki</div>
+        </div>
+      </a>
+      <a href="tel:+2349066618062" class="contact-link">
+        <div class="contact-link-icon"></div>
+        <div>
+          <div class="contact-link-label">Phone / WhatsApp</div>
+          <div class="contact-link-value">+234 906 661 8062</div>
+        </div>
+      </a>
+      <div class="contact-link" style="cursor:default;">
+        <div class="contact-link-icon"></div>
+        <div>
+          <div class="contact-link-label">Location</div>
+          <div class="contact-link-value">Lagos, Nigeria</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Boluwatife Eseofe Moyaki</span></p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
