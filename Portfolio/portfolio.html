@@ -664,194 +664,188 @@
   </div>
 </section>
 
+
 <!-- WORK SAMPLES -->
 <section id="artifacts">
   <div class="section-tag fade-up">04 — Work Samples</div>
   <h2 class="fade-up">Sample test artifacts.</h2>
   <p class="section-intro fade-up">Illustrative examples of the test documentation and bug reports I produce — reflecting the structure and clarity I bring to every testing engagement.</p>
   <div class="artifacts-grid">
-
-    <!-- TEST CASE -->
+ 
+    <!-- TEST CASE 1 — User Authentication -->
     <div class="artifact-card fade-up">
       <div class="artifact-header">
         <span class="artifact-type">Test Case</span>
-        <span class="artifact-title">Airtime Purchase — MTN App</span>
+        <span class="artifact-title">User Authentication — Login Flow</span>
       </div>
       <div class="artifact-body">
+        <p style="font-size:13px; color:var(--muted); margin-bottom:1rem;">Module: Auth · Type: Functional · Priority: High</p>
         <table class="tc-table">
           <thead>
             <tr>
               <th>TC ID</th>
               <th>Description</th>
-              <th>Expected</th>
-              <th>Result</th>
+              <th>Expected Result</th>
+              <th>Status</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>TC-001</td>
-              <td>Purchase ₦100 airtime for self</td>
-              <td>Deduction confirmed + SMS receipt</td>
+              <td>TC-AUTH-01</td>
+              <td>Login with valid email and correct password</td>
+              <td>User is redirected to dashboard; session token issued</td>
               <td><span class="badge-pass">PASS</span></td>
             </tr>
             <tr>
-              <td>TC-002</td>
-              <td>Gift ₦200 airtime to another number</td>
-              <td>Recipient receives airtime + sender notified</td>
+              <td>TC-AUTH-02</td>
+              <td>Login with valid email and incorrect password</td>
+              <td>"Invalid credentials" error shown; account not accessed</td>
               <td><span class="badge-pass">PASS</span></td>
             </tr>
             <tr>
-              <td>TC-003</td>
-              <td>Purchase with insufficient wallet balance</td>
-              <td>Clear insufficient funds error</td>
+              <td>TC-AUTH-03</td>
+              <td>Login with unregistered email address</td>
+              <td>Prompt to register shown; no sensitive disclosure</td>
+              <td><span class="badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td>TC-AUTH-04</td>
+              <td>Submit login form with empty fields</td>
+              <td>Inline field validation errors displayed; form not submitted</td>
               <td><span class="badge-fail">FAIL</span></td>
             </tr>
             <tr>
-              <td>TC-004</td>
-              <td>Purchase during server timeout</td>
-              <td>User-friendly timeout message shown</td>
-              <td><span class="badge-fail">FAIL</span></td>
+              <td>TC-AUTH-05</td>
+              <td>Trigger 5 consecutive failed login attempts</td>
+              <td>Account temporarily locked; user notified via email</td>
+              <td><span class="badge-pass">PASS</span></td>
             </tr>
             <tr>
-              <td>TC-005</td>
-              <td>Receipt generation post-purchase</td>
-              <td>Receipt rendered within 3 seconds</td>
-              <td><span class="badge-pass">PASS</span></td>
+              <td>TC-AUTH-06</td>
+              <td>Use "Forgot Password" link and reset via email</td>
+              <td>Reset link received within 60s; new password accepted on login</td>
+              <td><span class="badge-fail">FAIL</span></td>
             </tr>
           </tbody>
         </table>
       </div>
     </div>
-
-    <!-- BUG REPORT 1 — Voice Bot: Incomplete Welcome -->
+ 
+    <!-- TEST CASE 2 — Checkout Flow -->
     <div class="artifact-card fade-up">
       <div class="artifact-header">
-        <span class="artifact-type">Bug Report</span>
-        <span class="artifact-title">Voice Bot — Truncated Welcome Message</span>
+        <span class="artifact-type">Test Case</span>
+        <span class="artifact-title">E-Commerce Checkout — Payment Flow</span>
       </div>
       <div class="artifact-body">
-        <div class="bug-field">
-          <span class="bug-label">Bug ID</span>
-          <span class="bug-value">BUG-VB-001</span>
-        </div>
-        <div class="bug-field">
-          <span class="bug-label">Severity / Priority</span>
-          <span class="bug-value"><span class="badge-high">High</span> &nbsp;<span class="badge-high">High</span></span>
-        </div>
-        <div class="bug-field">
-          <span class="bug-label">Module</span>
-          <span class="bug-value"><code>Voice Bot · Session Initiation · Onboarding Flow</code></span>
-        </div>
-        <div class="bug-field">
-          <span class="bug-label">Summary</span>
-          <span class="bug-value">The voice bot delivers an incomplete welcome message to the user at the start of a session — the greeting is cut off before the full message is spoken.</span>
-        </div>
-        <div class="bug-field">
-          <span class="bug-label">Steps to Reproduce</span>
-          <ol class="bug-steps">
-            <li data-step="1.">Initiate a new voice bot session.</li>
-            <li data-step="2.">Listen to the bot's opening welcome message from start to finish.</li>
-            <li data-step="3.">Compare audio output against the expected welcome script.</li>
-          </ol>
-        </div>
-        <div class="bug-field">
-          <span class="bug-label">Expected vs Actual</span>
-          <span class="bug-value">Expected: Full welcome message delivered clearly before prompting user input.<br>Actual: Welcome message is cut off mid-sentence; the bot proceeds without completing the greeting.</span>
-        </div>
-        <div class="bug-field">
-          <span class="bug-label">Impact</span>
-          <span class="bug-value">Degrades first impression and may leave users without critical context for the interaction. Reproducible on every session start.</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- BUG REPORT 2 — Voice Bot: Frozen State on Late User Input -->
-    <div class="artifact-card fade-up">
-      <div class="artifact-header">
-        <span class="artifact-type">Bug Report</span>
-        <span class="artifact-title">Voice Bot — Session Freezes on Late User Speech</span>
-      </div>
-      <div class="artifact-body">
-        <div class="bug-field">
-          <span class="bug-label">Bug ID</span>
-          <span class="bug-value">BUG-VB-002</span>
-        </div>
-        <div class="bug-field">
-          <span class="bug-label">Severity / Priority</span>
-          <span class="bug-value"><span class="badge-critical">Critical</span> &nbsp;<span class="badge-critical">Critical</span></span>
-        </div>
-        <div class="bug-field">
-          <span class="bug-label">Module</span>
-          <span class="bug-value"><code>Voice Bot · Timeout Handling · Session State Management</code></span>
-        </div>
-        <div class="bug-field">
-          <span class="bug-label">Summary</span>
-          <span class="bug-value">When a user provides speech input at the exact moment the bot is delivering its "call back later" timeout message, the bot halts mid-speech, fails to end the session, and stops responding to all subsequent user input — leaving the session in an unrecoverable frozen state.</span>
-        </div>
-        <div class="bug-field">
-          <span class="bug-label">Steps to Reproduce</span>
-          <ol class="bug-steps">
-            <li data-step="1.">Start a voice bot session and remain silent without responding to any prompts.</li>
-            <li data-step="2.">Wait for the bot to issue its no-response timeout prompt.</li>
-            <li data-step="3.">Continue to stay silent until the bot begins delivering the "call back later" closing message.</li>
-            <li data-step="4.">While the bot is mid-sentence on the closing message, unmute the microphone and speak.</li>
-            <li data-step="5.">Observe the bot's behaviour after receiving the late user input.</li>
-          </ol>
-        </div>
-        <div class="bug-field">
-          <span class="bug-label">Expected vs Actual</span>
-          <span class="bug-value">Expected: Bot either completes the closing message then ends the session gracefully, OR acknowledges the user's speech and resumes the conversation.<br>Actual: Bot stops speaking immediately, does not end the session, and does not respond to any further user speech — session is stuck with no exit path.</span>
-        </div>
-        <div class="bug-field">
-          <span class="bug-label">Root Cause Hypothesis</span>
-          <span class="bug-value">Race condition between the timeout/close state and the speech input listener. Bot enters an undefined state when both triggers fire simultaneously — neither the close handler nor the input handler resolves.</span>
-        </div>
-        <div class="bug-field">
-          <span class="bug-label">Impact</span>
-          <span class="bug-value">Session becomes entirely unresponsive. User has no recourse without force-closing the application. Represents a critical failure in the bot's state management logic.</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- TEST SUMMARY CARD -->
-    <div class="artifact-card fade-up">
-      <div class="artifact-header">
-        <span class="artifact-type">QA Report</span>
-        <span class="artifact-title">Sprint Test Summary</span>
-      </div>
-      <div class="artifact-body">
-        <p style="margin-bottom:1.25rem;">A sample snapshot from a weekly QA summary report, showing test coverage, pass rates, and open defects by severity.</p>
+        <p style="font-size:13px; color:var(--muted); margin-bottom:1rem;">Module: Checkout · Type: Functional + Edge Cases · Priority: Critical</p>
         <table class="tc-table">
           <thead>
-            <tr><th>Module</th><th>Cases</th><th>Passed</th><th>Failed</th><th>Severity</th></tr>
+            <tr>
+              <th>TC ID</th>
+              <th>Description</th>
+              <th>Expected Result</th>
+              <th>Status</th>
+            </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Airtime Purchase</td><td>12</td><td>10</td><td>2</td>
-              <td><span class="badge-critical">Critical</span></td>
+              <td>TC-CHK-01</td>
+              <td>Complete purchase with valid card details</td>
+              <td>Order confirmed; confirmation email sent within 30s</td>
+              <td><span class="badge-pass">PASS</span></td>
             </tr>
             <tr>
-              <td>Data Purchase</td><td>10</td><td>9</td><td>1</td>
-              <td><span class="badge-high">High</span></td>
+              <td>TC-CHK-02</td>
+              <td>Submit expired credit card</td>
+              <td>"Card expired" error shown; user prompted to update card</td>
+              <td><span class="badge-pass">PASS</span></td>
             </tr>
             <tr>
-              <td>SIM Upgrade</td><td>8</td><td>8</td><td>0</td>
-              <td>—</td>
+              <td>TC-CHK-03</td>
+              <td>Apply a valid discount code at checkout</td>
+              <td>Correct discount applied to total before payment</td>
+              <td><span class="badge-pass">PASS</span></td>
             </tr>
             <tr>
-              <td>Store Locator</td><td>6</td><td>5</td><td>1</td>
-              <td><span class="badge-medium">Medium</span></td>
+              <td>TC-CHK-04</td>
+              <td>Apply an expired discount code</td>
+              <td>"Code no longer valid" message; original price retained</td>
+              <td><span class="badge-fail">FAIL</span></td>
             </tr>
             <tr>
-              <td>VAS Services</td><td>9</td><td>7</td><td>2</td>
-              <td><span class="badge-high">High</span></td>
+              <td>TC-CHK-05</td>
+              <td>Payment gateway times out mid-transaction</td>
+              <td>User informed of failure; no duplicate charge made</td>
+              <td><span class="badge-fail">FAIL</span></td>
+            </tr>
+            <tr>
+              <td>TC-CHK-06</td>
+              <td>Complete checkout on mobile browser (iOS Safari)</td>
+              <td>All checkout steps render correctly; payment succeeds</td>
+              <td><span class="badge-pass">PASS</span></td>
             </tr>
           </tbody>
         </table>
-        <div style="margin-top:1.25rem; padding:0.75rem 1rem; background:rgba(0,212,170,0.05); border:1px solid rgba(0,212,170,0.12); border-radius:6px;">
-          <span style="font-family:'DM Mono',monospace; font-size:11px; color:var(--teal);">OVERALL PASS RATE</span>
-          <div style="font-family:'Syne',sans-serif; font-size:1.6rem; font-weight:700; color:#fff; margin-top:2px;">88.9% <span style="font-size:14px; color:var(--muted); font-family:'Inter',sans-serif; font-weight:400;">across 45 test cases</span></div>
-        </div>
+      </div>
+    </div>
+ 
+    <!-- TEST CASE 3 — Mobile Onboarding -->
+    <div class="artifact-card fade-up">
+      <div class="artifact-header">
+        <span class="artifact-type">Test Case</span>
+        <span class="artifact-title">Mobile App — New User Onboarding</span>
+      </div>
+      <div class="artifact-body">
+        <p style="font-size:13px; color:var(--muted); margin-bottom:1rem;">Module: Onboarding · Type: UX + Functional · Priority: High</p>
+        <table class="tc-table">
+          <thead>
+            <tr>
+              <th>TC ID</th>
+              <th>Description</th>
+              <th>Expected Result</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>TC-ONB-01</td>
+              <td>New user completes full registration flow</td>
+              <td>Profile created; welcome screen shown; intro tour triggered</td>
+              <td><span class="badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td>TC-ONB-02</td>
+              <td>Skip onboarding tour and proceed to home screen</td>
+              <td>User lands on home; tour skippable at any step</td>
+              <td><span class="badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td>TC-ONB-03</td>
+              <td>Register with an already-used email address</td>
+              <td>"Account already exists" prompt; login option offered</td>
+              <td><span class="badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td>TC-ONB-04</td>
+              <td>Interrupt registration mid-flow by closing the app</td>
+              <td>Progress saved; user resumes from last completed step on reopen</td>
+              <td><span class="badge-fail">FAIL</span></td>
+            </tr>
+            <tr>
+              <td>TC-ONB-05</td>
+              <td>Upload profile photo during setup</td>
+              <td>Image uploads, crops correctly, and displays in profile header</td>
+              <td><span class="badge-pass">PASS</span></td>
+            </tr>
+            <tr>
+              <td>TC-ONB-06</td>
+              <td>Verify push notification permission prompt appears</td>
+              <td>System permission dialog shown once; user preference saved correctly</td>
+              <td><span class="badge-fail">FAIL</span></td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
